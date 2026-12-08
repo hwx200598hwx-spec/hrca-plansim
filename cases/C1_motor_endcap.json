@@ -1,0 +1,32 @@
+{
+  "case_id": "C1_motor_endcap",
+  "name": "电机端盖组件装配",
+  "source": "自建：参照减速机厂工艺卡片格式，耗时为公开工时定额量级",
+  "unit": "min",
+  "resources": [
+    {"id": "H1", "type": "human", "name": "装配工"},
+    {"id": "R1", "type": "robot", "name": "6轴协作臂", "payload_kg": 5, "reach_mm": 850}
+  ],
+  "zones": [
+    {"id": "Z_shared", "name": "共享工作区", "shared": true, "robot_speed_factor": 0.75},
+    {"id": "Z_human", "name": "人工工位", "shared": false}
+  ],
+  "tasks": [
+    {"id": "T1", "name": "压轴承", "zone": "Z_shared", "tool": "压装机",
+     "duration": {"H1": 2.0, "R1": 3.0}, "capable": {"H1": true, "R1": true},
+     "ergonomic_load": 4, "pose": [0.35, 0.0, 0.10]},
+    {"id": "T2", "name": "涂密封胶", "zone": "Z_shared", "tool": "胶枪",
+     "duration": {"H1": 1.0, "R1": 4.0}, "capable": {"H1": true, "R1": true},
+     "ergonomic_load": 2, "pose": [0.35, 0.1, 0.10]},
+    {"id": "T3", "name": "装转子", "zone": "Z_shared", "tool": "吊具",
+     "duration": {"H1": 3.0, "R1": 2.0}, "capable": {"H1": true, "R1": true},
+     "ergonomic_load": 5, "pose": [0.35, 0.0, 0.15]},
+    {"id": "T4", "name": "拧6颗螺栓", "zone": "Z_shared", "tool": "扭矩扳手",
+     "duration": {"H1": 4.0, "R1": 1.5}, "capable": {"H1": true, "R1": true},
+     "ergonomic_load": 6, "pose": [0.40, 0.0, 0.12]},
+    {"id": "T5", "name": "目检+贴标", "zone": "Z_human", "tool": "无",
+     "duration": {"H1": 1.0}, "capable": {"H1": true, "R1": false},
+     "ergonomic_load": 1, "pose": [0.30, -0.1, 0.12]}
+  ],
+  "precedence": [["T1", "T3"], ["T2", "T3"], ["T3", "T4"], ["T4", "T5"]]
+}
