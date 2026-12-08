@@ -1,0 +1,6 @@
+streamlit>=1.40.0
+ortools>=9.10.4067
+simpy>=4.1.1
+networkx>=3.2
+matplotlib>=3.8.0
+pillow>=10.0.0
